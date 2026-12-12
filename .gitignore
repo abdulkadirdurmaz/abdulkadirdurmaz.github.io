@@ -26,3 +26,6 @@ yarn-error.log*
 /inDevelopment
 developmet-notes.txt
 .env
+
+# additional folders
+/saturn
