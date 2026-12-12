@@ -1,21 +1,21 @@
 {
   "files": {
     "main.css": "/static/css/main.3c54bd1a.css",
-    "main.js": "/static/js/main.f7c5836d.js",
+    "main.js": "/static/js/main.617265eb.js",
     "static/js/453.b7e8ec97.chunk.js": "/static/js/453.b7e8ec97.chunk.js",
     "static/media/blackhole.gif": "/static/media/blackhole.33eb6a4f309fae4205a6.gif",
     "static/media/hero-video.mp4": "/static/media/hero-video.73076448f9f7a178799c.mp4",
     "static/media/profileImage.jpg": "/static/media/profileImage.74605db71e0e52c5997a.jpg",
     "static/media/wireshark.png": "/static/media/wireshark.68f605dfd9c141d9cc50.png",
-    "static/media/resume_tr.pdf": "/static/media/resume_tr.ef44c4f10fb3ca5d81a2.pdf",
+    "static/media/resume_tr.pdf": "/static/media/resume_tr.b673037e5313283fcc09.pdf",
     "static/media/r.png": "/static/media/r.083631c14c1bf072080a.png",
     "static/media/deep-learning-p1-p1.png": "/static/media/deep-learning-p1-p1.e115d4c4a3054faef1f9.png",
-    "static/media/resume_en.pdf": "/static/media/resume_en.5521f5acf6dedfdce31d.pdf",
     "static/media/react.png": "/static/media/react.6bcffb56bd0efaa47767.png",
     "static/media/nlp-p1-p2-mobile.png": "/static/media/nlp-p1-p2-mobile.72cbf1deca8546ab1108.png",
     "static/media/nlp-p1-p1-mobile.png": "/static/media/nlp-p1-p1-mobile.3f08f63cc9813c780ef9.png",
     "static/media/parking-simulation-mobile.png": "/static/media/parking-simulation-mobile.d3a6944fe9f46391d4af.png",
     "static/media/deep-learning-p2-mobile.png": "/static/media/deep-learning-p2-mobile.864733685d56776aef90.png",
+    "static/media/resume_en.pdf": "/static/media/resume_en.3894f6faa163d6b3d566.pdf",
     "static/media/deep-learning-p1-p1-mobile.png": "/static/media/deep-learning-p1-p1-mobile.952b51ff71dfed1bb366.png",
     "static/media/deep-learning-p1-p2-mobile.png": "/static/media/deep-learning-p1-p2-mobile.775b44fd767f8076792d.png",
     "static/media/metaheuristic-mobile.png": "/static/media/metaheuristic-mobile.9309c2f6a20f10041f4c.png",
@@ -54,11 +54,11 @@
     "index.html": "/index.html",
     "static/media/easyPhp.svg": "/static/media/easyPhp.d23b3ffb934b074fabe6b67dfc7b3185.svg",
     "main.3c54bd1a.css.map": "/static/css/main.3c54bd1a.css.map",
-    "main.f7c5836d.js.map": "/static/js/main.f7c5836d.js.map",
+    "main.617265eb.js.map": "/static/js/main.617265eb.js.map",
     "453.b7e8ec97.chunk.js.map": "/static/js/453.b7e8ec97.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.3c54bd1a.css",
-    "static/js/main.f7c5836d.js"
+    "static/js/main.617265eb.js"
   ]
 }
