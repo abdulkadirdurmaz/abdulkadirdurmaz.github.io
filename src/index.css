@@ -47,3 +47,33 @@ code {
   scrollbar-width: none;
   /* Firefox */
 }
+
+/* Skills: merkezden dallanan yetenek haritası */
+@keyframes skill-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-skill-orbit {
+  animation: skill-orbit 28s linear infinite;
+}
+
+@keyframes skill-dash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+.skill-line-active {
+  stroke-dasharray: 6 6;
+  animation: skill-dash 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .animate-skill-orbit,
+  .skill-line-active {
+    animation: none;
+  }
+}
