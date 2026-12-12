@@ -27,5 +27,6 @@ yarn-error.log*
 developmet-notes.txt
 .env
 
-# additional folders
+# additional files adn folders
 /saturn
+commands.txt

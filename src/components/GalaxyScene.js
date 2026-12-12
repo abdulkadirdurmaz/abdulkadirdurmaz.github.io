@@ -173,14 +173,41 @@ const GalaxyScene = () => {
     const clock = new THREE.Clock();
 
     // === ANIMATION LOOP ===
+    let frame = null;
+
     const animate = () => {
       /*controls.update();*/
       let t = clock.getElapsedTime() * 0.5;
       p.rotation.y = t * 0.03;
       renderer.render(scene, camera);
-      requestAnimationFrame(animate);
+      frame = requestAnimationFrame(animate);
     };
-    animate();
+
+    const startAnimation = () => {
+      if (frame === null) frame = requestAnimationFrame(animate);
+    };
+
+    const stopAnimation = () => {
+      if (frame !== null) {
+        cancelAnimationFrame(frame);
+        frame = null;
+      }
+    };
+
+    // Arka plan ekran dışındayken GPU'yu meşgul etmeyi bırak
+    let observer = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) startAnimation();
+          else stopAnimation();
+        },
+        { threshold: 0 }
+      );
+      observer.observe(mount);
+    } else {
+      startAnimation();
+    }
 
     // === RESIZE ===
     const handleResize = () => {
@@ -192,6 +219,8 @@ const GalaxyScene = () => {
 
     // === CLEANUP ===
     return () => {
+      stopAnimation();
+      if (observer) observer.disconnect();
       if (renderer) {
         renderer.forceContextLoss(); // GPU contexti bırak
         renderer.dispose();

@@ -1,8 +1,16 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+// three.js / WebGL gerektirmeden ana sayfanın render edilebildiğini doğrula
+jest.mock('./components/GalaxyScene', () => () => null);
+
+test('ana sayfa hatasız render olur', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+
+  expect(
+    screen.getByRole('heading', {
+      level: 1,
+      name: /engineer who sets his goals high/i,
+    })
+  ).toBeInTheDocument();
 });

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import heroVideo from "../videos/hero-video.mp4";
+import heroPoster from "../images/hero-poster.jpg";
 
 const Hero = ({ lang }) => {
   const [showContent, setShowContent] = useState(false);
@@ -34,6 +35,9 @@ const Hero = ({ lang }) => {
         autoPlay
         muted
         playsInline
+        preload="metadata"
+        poster={heroPoster}
+        aria-hidden="true"
         onEnded={handleVideoEnd}
         className="absolute inset-0 w-full h-full object-cover"
       >

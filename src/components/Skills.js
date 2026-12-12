@@ -1,7 +1,6 @@
-"use client";
 import { BookOpen, Code, Laptop } from "lucide-react";
 import "keen-slider/keen-slider.min.css";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 // Üst kısımda importları yap
 import vs from "../images/logos/vs.png";
@@ -75,39 +74,58 @@ const Skills = ({ lang }) => {
     ];
 
     const scrollRef = useRef(null);
-    const [isUserScrolling, setIsUserScrolling] = useState(false);
 
     useEffect(() => {
         const el = scrollRef.current;
-        let frame;
+        if (!el) return;
+
+        let frame = null;
         const speed = 0.5; // hız (px per frame)
 
         const step = () => {
-            if (!isUserScrolling && el) {
-                el.scrollLeft += speed;
+            el.scrollLeft += speed;
 
-                // Sonsuz döngü için yarıya gelince başa sar
-                if (el.scrollLeft >= el.scrollWidth / 2) {
-                    el.scrollLeft = 0;
-                }
+            // Sonsuz döngü için yarıya gelince başa sar
+            if (el.scrollWidth > 0 && el.scrollLeft >= el.scrollWidth / 2) {
+                el.scrollLeft = 0;
             }
+
             frame = requestAnimationFrame(step);
         };
 
-        frame = requestAnimationFrame(step);
-        return () => cancelAnimationFrame(frame);
-    }, [isUserScrolling]);
+        const start = () => {
+            if (frame === null) frame = requestAnimationFrame(step);
+        };
 
-    // Kullanıcı scroll yaptığında autoplay’i durdur
-    const handleUserScroll = () => {
-        setIsUserScrolling(true);
-        clearTimeout(scrollRef.current?.pauseTimeout);
+        const stop = () => {
+            if (frame !== null) {
+                cancelAnimationFrame(frame);
+                frame = null;
+            }
+        };
 
-        // 2 saniye sonra tekrar autoplay başlat
-        scrollRef.current.pauseTimeout = setTimeout(() => {
-            setIsUserScrolling(false);
-        }, 10);
-    };
+        // IntersectionObserver yoksa animasyonu doğrudan başlat
+        if (typeof IntersectionObserver === "undefined") {
+            start();
+            return () => stop();
+        }
+
+        // Bölüm ekran dışındayken animasyonu durdur, görünür olunca devam ettir
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) start();
+                else stop();
+            },
+            { threshold: 0 }
+        );
+
+        observer.observe(el);
+
+        return () => {
+            stop();
+            observer.disconnect();
+        };
+    }, []);
 
     return (
         <section
@@ -161,7 +179,7 @@ const Skills = ({ lang }) => {
                                     key={i}
                                     className="bg-gray-800/80 px-4 py-2 rounded-lg shadow flex flex-col items-center text-sm text-gray-200"
                                 >
-                                    <img src={p.logo} alt={p.name} className="h-8 mb-1" />
+                                    <img src={p.logo} alt={p.name} loading="lazy" decoding="async" className="h-8 mb-1" />
                                     {p.name}
                                 </div>
                             ))}
@@ -181,7 +199,7 @@ const Skills = ({ lang }) => {
                                     key={i}
                                     className="bg-gray-800/80 px-4 py-2 rounded-lg shadow flex flex-col items-center text-sm text-gray-200"
                                 >
-                                    <img src={f.logo} alt={f.name} className="h-8 mb-1" />
+                                    <img src={f.logo} alt={f.name} loading="lazy" decoding="async" className="h-8 mb-1" />
                                     {f.name}
                                 </div>
                             ))}
@@ -197,7 +215,6 @@ const Skills = ({ lang }) => {
                     </h3>
                     <div
                         ref={scrollRef}
-                        onScroll={handleUserScroll}
                         className="overflow-x-auto scrollbar-hide w-full relative max-w-4xl mx-auto"
                     >
                         <div className="flex gap-6 px-4">
@@ -206,7 +223,7 @@ const Skills = ({ lang }) => {
                                     key={idx}
                                     className="min-w-[120px] bg-gray-900/60 p-4 rounded-xl shadow flex flex-col items-center justify-center text-center font-semibold text-gray-200 hover:text-green-400 transition"
                                 >
-                                    <img src={app.logo} alt={app.name} className="h-12 mb-2" />
+                                    <img src={app.logo} alt={app.name} loading="lazy" decoding="async" className="h-12 mb-2" />
                                     {app.name}
                                 </div>
                             ))}

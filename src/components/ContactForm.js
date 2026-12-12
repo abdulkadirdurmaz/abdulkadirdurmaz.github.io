@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 // Bu bileşeni projenizin diğer bölümlerinde kullanabilirsiniz
-const ContactForm = ({ lang, recipientEmail }) => {
+const ContactForm = ({ lang, referenceName }) => {
     // Form durumu için state tanımlaması. Her alan için ayrı state tutmak daha iyi olabilir.
     const [status, setStatus] = useState({
         submitted: false,
@@ -18,38 +18,71 @@ const ContactForm = ({ lang, recipientEmail }) => {
         const formData = new FormData(form);
 
         // Formspree endpoint'ini .env dosyasından alıyoruz
-        const formsprEeEndpoint = process.env.REACT_APP_FORMSPREE_ENDPOINT;
+        const formspreeEndpoint = process.env.REACT_APP_FORMSPREE_ENDPOINT;
 
-        if (!formsprEeEndpoint) {
+        if (!formspreeEndpoint) {
             setStatus({
                 submitted: false,
                 submitting: false,
-                info: { error: true, msg: 'Formspree endpoint is missing. Please check your .env file.' },
+                info: {
+                    error: true,
+                    msg: lang === "tr"
+                        ? "Formspree endpoint'i tanımlı değil. Lütfen .env dosyanızı kontrol edin."
+                        : 'Formspree endpoint is missing. Please check your .env file.',
+                },
             });
             return;
         }
 
-        const response = await fetch(`https://formspree.io/${formsprEeEndpoint}`, {
-            method: 'POST',
-            body: formData,
-            headers: {
-                'Accept': 'application/json'
-            }
-        });
-
-        if (response.ok) {
-            setStatus({
-                submitted: true,
-                submitting: false,
-                info: { error: false, msg: 'Message sent successfully!' },
+        try {
+            const response = await fetch(`https://formspree.io/${formspreeEndpoint}`, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
             });
-            form.reset(); // Formu sıfırlama
-        } else {
-            const data = await response.json();
+
+            if (response.ok) {
+                setStatus({
+                    submitted: true,
+                    submitting: false,
+                    info: {
+                        error: false,
+                        msg: lang === "tr"
+                            ? "Mesajınız başarıyla gönderildi!"
+                            : "Message sent successfully!",
+                    },
+                });
+                form.reset(); // Formu sıfırlama
+            } else {
+                let data = {};
+                try {
+                    data = await response.json();
+                } catch (error) {
+                    // Cevap JSON değilse varsayılan mesaja düş
+                }
+                setStatus({
+                    submitted: false,
+                    submitting: false,
+                    info: {
+                        error: true,
+                        msg: data.error || (lang === "tr"
+                            ? "Mesaj gönderilirken bir hata oluştu. Lütfen daha sonra tekrar deneyin."
+                            : "There was an error sending your message. Please try again later."),
+                    },
+                });
+            }
+        } catch (error) {
             setStatus({
                 submitted: false,
                 submitting: false,
-                info: { error: true, msg: data.error || 'There was an error sending your message. Please try again later.' },
+                info: {
+                    error: true,
+                    msg: lang === "tr"
+                        ? "Bağlantı kurulamadı. İnternet bağlantınızı kontrol edip tekrar deneyin."
+                        : "Could not connect. Please check your internet connection and try again.",
+                },
             });
         }
     };
@@ -57,11 +90,9 @@ const ContactForm = ({ lang, recipientEmail }) => {
     return (
         <form onSubmit={handleSubmit} className="w-full max-w-lg flex flex-col gap-4 text-left">
 
-            {/* Gizli input → referansın email adresi */}
-            {recipientEmail && (
-                <input type="hidden" name="to" value={recipientEmail} 
-                className="w-full p-3 rounded-lg bg-white/10 border border-white/20 focus:outline-none focus:ring-2 focus:ring-white/40"
-                />
+            {/* Gizli input → hangi referans için yazıldığı */}
+            {referenceName && (
+                <input type="hidden" name="reference" value={referenceName} />
             )}
             {/* Ad Soyad Alanı */}
             <div>

@@ -1,6 +1,5 @@
-"use client";
 import { useState } from "react";
-import { ChevronLeft, ChevronRight, Github } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 import deep_learning_project1_part1_image from "../images/project_images/deep-learning-p1-p1.png";
@@ -20,11 +19,20 @@ import naturel_language_processing_project1_part1_image_mobile from "../images/p
 import naturel_language_processing_project1_part2_image_mobile from "../images/project_images_mobile/nlp-p1-p2-mobile.png";
 import naturel_language_processing_project2_image_mobile from "../images/project_images_mobile/nlp-p2-mobile.png";
 import metaheuristic_project_image_mobile from "../images/project_images_mobile/metaheuristic-mobile.png";
-import big_data_image_mobile from "../images/project_images_mobile/metaheuristic-mobile.png";
+import big_data_image_mobile from "../images/project_images_mobile/big-data-mobile.png";
 import parking_simulation_image_mobile from "../images/project_images_mobile/parking-simulation-mobile.png";
 
 
 const projects = [
+    {
+        title: "Saturn - Space Simulation",
+        type: "live",
+        url: `${process.env.PUBLIC_URL}/space/saturn.html`,
+        description_tr: "Three.js ile hazırlanmış etkileşimli Satürn ve yıldız simülasyonu.",
+        description_en: "Interactive Saturn and star simulation built with Three.js.",
+    },
+    // movion.org artık yayında olmadığı için geçici olarak devre dışı bırakıldı
+    /*
     {
         title: "https://movion.org",
         type: "live",
@@ -32,6 +40,7 @@ const projects = [
         description_tr: "AI destekli film öneri platformu. Kullanıcılara kişiselleştirilmiş film önerileri sunar.",
         description_en: "AI-powered movie recommendation platform. Provides users with personalized movie recommendations.",
     },
+    */
     {
         title: "Deep Learning Project-I Part-I ",
         type: "github",
@@ -202,6 +211,8 @@ const Projects = ({ lang }) => {
                                                 <img
                                                     src={project.image}
                                                     alt={project.title}
+                                                    loading="lazy"
+                                                    decoding="async"
                                                     className="w-full h-auto object-contain"
                                                 />
                                             </picture>
